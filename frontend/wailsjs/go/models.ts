@@ -63,6 +63,41 @@ export namespace core {
 
 }
 
+export namespace main {
+	
+	export class VPSReinstallRequest {
+	    host: string;
+	    port: number;
+	    user: string;
+	    password: string;
+	    engine: string;
+	    targetOS: string;
+	    osVersion: string;
+	    newPassword: string;
+	    newSSHPort: number;
+	    mirrorCN: boolean;
+	
+	    static createFrom(source: any = {}) {
+	        return new VPSReinstallRequest(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.host = source["host"];
+	        this.port = source["port"];
+	        this.user = source["user"];
+	        this.password = source["password"];
+	        this.engine = source["engine"];
+	        this.targetOS = source["targetOS"];
+	        this.osVersion = source["osVersion"];
+	        this.newPassword = source["newPassword"];
+	        this.newSSHPort = source["newSSHPort"];
+	        this.mirrorCN = source["mirrorCN"];
+	    }
+	}
+
+}
+
 export namespace models {
 	
 	export class FirmwareConfig {
@@ -73,6 +108,7 @@ export namespace models {
 	    theme: string;
 	    feeds: string[];
 	    plugins: string[];
+	    customFeeds: string[];
 	    gitMirror: string;
 	
 	    static createFrom(source: any = {}) {
@@ -88,6 +124,7 @@ export namespace models {
 	        this.theme = source["theme"];
 	        this.feeds = source["feeds"];
 	        this.plugins = source["plugins"];
+	        this.customFeeds = source["customFeeds"];
 	        this.gitMirror = source["gitMirror"];
 	    }
 	}
@@ -369,6 +406,35 @@ export namespace sshx {
 	        this.user = source["user"];
 	        this.password = source["password"];
 	        this.identity_file = source["identity_file"];
+	    }
+	}
+
+}
+
+export namespace store {
+	
+	export class SavedHost {
+	    id: string;
+	    name: string;
+	    role: string;
+	    host: string;
+	    port: string;
+	    user: string;
+	    password: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new SavedHost(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.name = source["name"];
+	        this.role = source["role"];
+	        this.host = source["host"];
+	        this.port = source["port"];
+	        this.user = source["user"];
+	        this.password = source["password"];
 	    }
 	}
 

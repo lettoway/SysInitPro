@@ -26,8 +26,20 @@ export function V10ConfigurePVEBootOrder(arg1) {
   return window['go']['main']['App']['V10ConfigurePVEBootOrder'](arg1);
 }
 
+export function V10DeleteHost(arg1) {
+  return window['go']['main']['App']['V10DeleteHost'](arg1);
+}
+
 export function V10DeploySingboxToVPS(arg1, arg2, arg3, arg4, arg5) {
   return window['go']['main']['App']['V10DeploySingboxToVPS'](arg1, arg2, arg3, arg4, arg5);
+}
+
+export function V10ExecuteVPSReinstall(arg1) {
+  return window['go']['main']['App']['V10ExecuteVPSReinstall'](arg1);
+}
+
+export function V10GenerateReinstallCommand(arg1) {
+  return window['go']['main']['App']['V10GenerateReinstallCommand'](arg1);
 }
 
 export function V10GenerateSingboxJSON(arg1) {
@@ -40,6 +52,10 @@ export function V10GenerateVPSSecurity(arg1) {
 
 export function V10GetAllMirrors() {
   return window['go']['main']['App']['V10GetAllMirrors']();
+}
+
+export function V10GetGitHubWorkflowRuns(arg1, arg2) {
+  return window['go']['main']['App']['V10GetGitHubWorkflowRuns'](arg1, arg2);
 }
 
 export function V10GetOpenWrtCatalog() {
@@ -62,6 +78,10 @@ export function V10InstallRuntimes() {
   return window['go']['main']['App']['V10InstallRuntimes']();
 }
 
+export function V10ListHosts() {
+  return window['go']['main']['App']['V10ListHosts']();
+}
+
 export function V10LoadConfig() {
   return window['go']['main']['App']['V10LoadConfig']();
 }
@@ -76,6 +96,10 @@ export function V10ParseSingboxURI(arg1) {
 
 export function V10PreviewOpenWrtBundle(arg1) {
   return window['go']['main']['App']['V10PreviewOpenWrtBundle'](arg1);
+}
+
+export function V10ProbeAndInspectVPS(arg1, arg2, arg3, arg4) {
+  return window['go']['main']['App']['V10ProbeAndInspectVPS'](arg1, arg2, arg3, arg4);
 }
 
 export function V10ProbePVE(arg1, arg2, arg3) {
@@ -100,6 +124,10 @@ export function V10SafeUpgradePVEVMs(arg1) {
 
 export function V10SaveConfig(arg1) {
   return window['go']['main']['App']['V10SaveConfig'](arg1);
+}
+
+export function V10SaveHost(arg1) {
+  return window['go']['main']['App']['V10SaveHost'](arg1);
 }
 
 export function V10SaveSecret(arg1, arg2) {

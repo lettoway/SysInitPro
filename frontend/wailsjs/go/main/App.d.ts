@@ -4,7 +4,9 @@ import {network} from '../models';
 import {models} from '../models';
 import {openwrt} from '../models';
 import {pve} from '../models';
+import {store} from '../models';
 import {translator} from '../models';
+import {main} from '../models';
 import {core} from '../models';
 
 export function CheckCodeIntegrity():Promise<string>;
@@ -19,13 +21,21 @@ export function V10CheckOpenWrtConflicts(arg1:models.FirmwareConfig):Promise<Arr
 
 export function V10ConfigurePVEBootOrder(arg1:pve.PVEClusterConfig):Promise<string>;
 
+export function V10DeleteHost(arg1:string):Promise<Array<store.SavedHost>>;
+
 export function V10DeploySingboxToVPS(arg1:string,arg2:string,arg3:string,arg4:string,arg5:translator.SingboxFormConfig):Promise<string>;
+
+export function V10ExecuteVPSReinstall(arg1:main.VPSReinstallRequest):Promise<string>;
+
+export function V10GenerateReinstallCommand(arg1:main.VPSReinstallRequest):Promise<Record<string, any>>;
 
 export function V10GenerateSingboxJSON(arg1:translator.SingboxFormConfig):Promise<string>;
 
 export function V10GenerateVPSSecurity(arg1:translator.VPSSecurityConfig):Promise<string>;
 
 export function V10GetAllMirrors():Promise<Array<network.MirrorNode>>;
+
+export function V10GetGitHubWorkflowRuns(arg1:string,arg2:string):Promise<Record<string, any>>;
 
 export function V10GetOpenWrtCatalog():Promise<models.OpenWrtCatalog>;
 
@@ -37,6 +47,8 @@ export function V10InstallPatches(arg1:boolean):Promise<string>;
 
 export function V10InstallRuntimes():Promise<string>;
 
+export function V10ListHosts():Promise<Array<store.SavedHost>>;
+
 export function V10LoadConfig():Promise<models.AppConfig>;
 
 export function V10LoadSecret(arg1:string):Promise<string>;
@@ -44,6 +56,8 @@ export function V10LoadSecret(arg1:string):Promise<string>;
 export function V10ParseSingboxURI(arg1:string):Promise<translator.SingboxFormConfig>;
 
 export function V10PreviewOpenWrtBundle(arg1:models.FirmwareConfig):Promise<models.FirmwareBundle>;
+
+export function V10ProbeAndInspectVPS(arg1:string,arg2:number,arg3:string,arg4:string):Promise<Record<string, any>>;
 
 export function V10ProbePVE(arg1:string,arg2:string,arg3:string):Promise<pve.ProbeResult>;
 
@@ -56,6 +70,8 @@ export function V10RunVPSSSHProvision(arg1:translator.VPSSecurityConfig):Promise
 export function V10SafeUpgradePVEVMs(arg1:pve.PVEClusterConfig):Promise<string>;
 
 export function V10SaveConfig(arg1:models.AppConfig):Promise<void>;
+
+export function V10SaveHost(arg1:store.SavedHost):Promise<Array<store.SavedHost>>;
 
 export function V10SaveSecret(arg1:string,arg2:string):Promise<void>;
 

@@ -18,11 +18,12 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.23'
-      - name: Setup UAC Manifest and Build Windows EXE
+      - name: Run Unit Tests & Build Windows EXE
         shell: pwsh
         run: |
           go install github.com/wailsapp/wails/v2/cmd/wails@latest
           if (Test-Path go.sum) { go mod download } else { go mod tidy }
+          go test ./...
           New-Item -ItemType Directory -Force -Path "build/windows" | Out-Null
           $xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"><trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="requireAdministrator" uiAccess="false"/></requestedPrivileges></security></trustInfo></assembly>'
           [System.IO.File]::WriteAllText("build/windows/wails.exe.manifest", $xml)
@@ -83,11 +84,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        working-directory: artifacts
+        run: sha256sum SysInitPro-* > SHA256SUMS.txt
 
       - name: Generate Categorized Release Notes
         shell: bash
         run: |
-          CUR_TAG="${GITHUB_REF_NAME:-v10.0.0}"
+          CUR_TAG="${GITHUB_REF_NAME:-v11.0.0}"
           PREV_TAG=$(git describe --tags --abbrev=0 "${CUR_TAG}^" 2>/dev/null || echo "")
 
           if [ -n "$PREV_TAG" ]; then
@@ -125,20 +131,22 @@ jobs:
               echo ""
             fi
 
-            echo "### 📦 平台产物"
+            echo "### 📦 平台产物与哈希校验"
             echo "- **Windows (amd64)**: \`SysInitPro-Windows-amd64.exe\`"
             echo "- **Linux (amd64)**: \`SysInitPro-Linux-amd64\`"
             echo "- **macOS (Universal)**: \`SysInitPro-macOS-universal.zip\`"
+            echo "- **SHA-256 校验文件**: \`SHA256SUMS.txt\`"
           } > release_notes.md
 
       - name: Publish All Platforms to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v10.0.0' }}
-          name: SysInitPro ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v10.0.0' }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v11.0.0' }}
+          name: SysInitPro ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v11.0.0' }}
           body_path: release_notes.md
           generate_release_notes: true
           files: |
-            artifacts/SysInitPro-Windows/SysInitPro-Windows-amd64.exe
-            artifacts/SysInitPro-Linux/SysInitPro-Linux-amd64
-            artifacts/SysInitPro-macOS/SysInitPro-macOS-universal.zip
+            artifacts/SysInitPro-Windows-amd64.exe
+            artifacts/SysInitPro-Linux-amd64
+            artifacts/SysInitPro-macOS-universal.zip
+            artifacts/SHA256SUMS.txt

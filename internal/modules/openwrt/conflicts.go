@@ -133,6 +133,17 @@ func CheckConflicts(cfg models.FirmwareConfig) []ConflictWarning {
 func BuildBundle(cfg models.FirmwareConfig) models.FirmwareBundle {
 	b := buildBundleRaw(cfg)
 
+	var customFeedCmds []string
+	for _, cf := range cfg.CustomFeeds {
+		cf = strings.TrimSpace(cf)
+		if cf != "" {
+			customFeedCmds = append(customFeedCmds, fmt.Sprintf("grep -qxF '%s' feeds.conf.default || echo '%s' >> feeds.conf.default", cf, cf))
+		}
+	}
+	if len(customFeedCmds) > 0 {
+		b.DiyPart1 = "# [SysInitPro 自定义插件源]\n" + strings.Join(customFeedCmds, "\n") + "\n\n" + b.DiyPart1
+	}
+
 	selected := make(map[string]bool, len(cfg.Plugins))
 	hasProxy := false
 	for _, p := range cfg.Plugins {

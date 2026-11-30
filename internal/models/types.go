@@ -15,6 +15,7 @@ type FirmwareConfig struct {
 	Theme        string   `json:"theme"`
 	Feeds        []string `json:"feeds"`
 	Plugins      []string `json:"plugins"`
+	CustomFeeds  []string `json:"customFeeds"`
 	GitMirror    string   `json:"gitMirror"` // 可选 GitHub 加速前缀，如 https://ghproxy.net/
 }
 
