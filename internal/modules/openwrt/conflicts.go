@@ -175,5 +175,47 @@ func BuildBundle(cfg models.FirmwareConfig) models.FirmwareBundle {
 	if strings.Contains(b.WorkflowYml, "make defconfig") && !strings.Contains(b.WorkflowYml, "defconfig.log") {
 		b.WorkflowYml = strings.Replace(b.WorkflowYml, "make defconfig", defCheck, 1)
 	}
+	hasThirdParty := len(customFeedCmds) > 0
+	for _, f := range cfg.Feeds {
+		fl := strings.ToLower(strings.TrimSpace(f))
+		if fl != "" && fl != "official" {
+			hasThirdParty = true
+			break
+		}
+	}
+
+	if hasThirdParty {
+		ledeDedupeScript := `# [SysInitPro LEDE 第三方源自动去重与依赖对齐]
+# 1. 扫描第三方 feeds（如 kenzo / small / istore），自动移除 package/lean 与官方 feeds 中的同名旧包
+for feed_dir in feeds/*/; do
+  [ -d "$feed_dir" ] || continue
+  feed_name=$(basename "$feed_dir")
+  case "$feed_name" in
+    packages|luci|routing|telephony|video|nss*) continue ;;
+  esac
+  find "$feed_dir" -mindepth 2 -maxdepth 3 -name Makefile 2>/dev/null | while read -r mk; do
+    pkg_dir=$(dirname "$mk")
+    pkg_name=$(basename "$pkg_dir")
+    case "$pkg_name" in
+      ""|src|files|patches|po|luasrc|htdocs|root) continue ;;
+    esac
+    for target_dir in "package/lean/$pkg_name" "feeds/packages/net/$pkg_name" "feeds/packages/utils/$pkg_name" "feeds/luci/applications/$pkg_name"; do
+      if [ -d "$target_dir" ]; then
+        rm -rf "$target_dir"
+        echo "[SysInitPro-Dedupe] 已移除内置冲突旧包: $target_dir"
+      fi
+    done
+  done
+done
+
+# 2. 对齐 Golang 编译工具链版本（防止 LEDE 旧版 Go 无法编译新版 sing-box / xray / mosdns / alist）
+if [ -d "feeds/packages/lang/golang" ]; then
+  rm -rf feeds/packages/lang/golang
+  git clone --depth=1 https://github.com/sbwml/packages_lang_golang -b 23.x feeds/packages/lang/golang || true
+fi
+`
+		b.DiyPart2 = ledeDedupeScript + "\n" + b.DiyPart2
+	}
+
 	return b
 }

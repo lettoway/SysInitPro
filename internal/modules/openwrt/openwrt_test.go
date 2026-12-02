@@ -29,6 +29,7 @@ func TestBuildBundleAutoResolveAndCustomFeeds(t *testing.T) {
 	bundle := BuildBundle(models.FirmwareConfig{
 		Target:      "x86/64",
 		Branch:      "openwrt-23.05",
+		Feeds:       []string{"official", "kenzok8"},
 		Plugins:     []string{"luci-app-passwall"},
 		CustomFeeds: []string{"src-git custom https://example.com/custom-feed.git"},
 	})
@@ -37,5 +38,8 @@ func TestBuildBundleAutoResolveAndCustomFeeds(t *testing.T) {
 	}
 	if !strings.Contains(bundle.DiyPart1, "https://example.com/custom-feed.git") {
 		t.Fatalf("expected custom feed injection in DiyPart1")
+	}
+	if !strings.Contains(bundle.DiyPart2, "SysInitPro-Dedupe") || !strings.Contains(bundle.DiyPart2, "packages_lang_golang") {
+		t.Fatalf("expected LEDE deduplication and golang upgrade in DiyPart2")
 	}
 }
